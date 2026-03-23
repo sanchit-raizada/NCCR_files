@@ -1,0 +1,277 @@
+/* ═══════════════════════════════════════════════════
+   index.js  —  Homepage only
+   Requires: main.js pehle load hona chahiye
+═══════════════════════════════════════════════════ */
+
+var initRipple = window.__NCCR__.initRipple;
+
+/* ══ DATA ══ */
+var DATA = {
+    gallery: [
+        { src: 'https://www.nccr.gov.in/sites/default/files/styles/large/public/_DSC1441.JPG', cat: 'events', cap: 'NCCR Field Event' },
+        { src: 'https://www.nccr.gov.in/sites/default/files/styles/large/public/_DSC1443.JPG', cat: 'events', cap: 'Coastal Expedition' },
+        { src: 'https://www.nccr.gov.in/sites/default/files/styles/large/public/_DSC1449.JPG', cat: 'research', cap: 'Research Activity' },
+        { src: 'https://www.nccr.gov.in/sites/default/files/styles/large/public/_DSC0028.JPG', cat: 'coastal', cap: 'Coastal Ecosystem' },
+        { src: 'https://www.nccr.gov.in/sites/default/files/styles/large/public/_DSC0040.JPG', cat: 'coastal', cap: 'Marine Survey' },
+        { src: 'https://www.nccr.gov.in/sites/default/files/styles/large/public/_DSC0072.JPG', cat: 'research', cap: 'Field Research' },
+        { src: 'https://www.nccr.gov.in/sites/default/files/styles/large/public/ccbio.jpg', cat: 'research', cap: 'Biogeochemical Study' },
+    ],
+    videos: [
+        { thumb: 'https://www.nccr.gov.in/sites/default/files/videos/thumbnails/1594/thumbnail-1594_0001.jpg', src: 'https://www.nccr.gov.in/sites/default/files/videos/original/webipm.mp4', title: 'MoES Webinar – Dr. Pravakar Mishra', meta: 'MoES · Webinar' },
+        { thumb: 'https://www.nccr.gov.in/sites/default/files/videos/thumbnails/1596/thumbnail-1596_0001.jpg', src: 'https://www.nccr.gov.in/sites/default/files/videos/original/webimvr.mp4', title: 'MoES Webinar – Dr. M.V. Ramana Murthy', meta: 'MoES · Webinar' },
+        { thumb: 'https://www.nccr.gov.in/sites/default/files/videos/thumbnails/1580/thumbnail-1580_0004.jpg', src: 'https://www.nccr.gov.in/sites/default/files/videos/original/Integrated%20FLood%20Warning%20System%20%28IFLOWS%29%20-%20Mumbai_ILPwFNI5nPo_360p.mp4', title: 'IFLOWS Mumbai – Flood Warning System', meta: 'NCCR · Research' },
+        { thumb: 'https://www.nccr.gov.in/sites/default/files/videos/thumbnails/1594/thumbnail-1594_0001.jpg', src: 'https://www.nccr.gov.in/sites/default/files/videos/original/webipm.mp4', title: 'Coastal Monitoring Overview', meta: 'NCCR · Overview' },
+    ],
+
+
+
+    news: [
+        'Expression of Interest (EoI) for Autonomous Beach Monitoring System (ABMS)',
+        'EoI for HPC Data Centre – Date Extended till 06.03.2026',
+        'Selected/Waitlisted Candidates – Internship/Dissertation 2025',
+        'Opportunities for Students/Researchers at NCCR',
+        'INTERNSHIP/DISSERTATION Programme – Apply Now',
+        'Coastal Water Quality Buoy Network – Data Portal Live',
+        'Swachh Sagar Surakshit Sagar Campaign – Join Us',
+    ],
+};
+
+/* ══ TICKER PAUSE ══ */
+var tickerPaused = false;
+var tickerPauseBtn = document.getElementById('tickerPause');
+if (tickerPauseBtn) {
+    tickerPauseBtn.onclick = function () {
+        tickerPaused = !tickerPaused;
+        var inner = document.getElementById('tickerInner');
+        if (inner) inner.style.animationPlayState = tickerPaused ? 'paused' : 'running';
+        this.innerHTML = tickerPaused ? '<i class="fa fa-play"></i>' : '<i class="fa fa-pause"></i>';
+    };
+}
+
+/* ══ HERO CAROUSEL ══ */
+/* ══ HERO CAROUSEL ══ */
+(function () {
+    var track = document.getElementById('cTrack');
+    var dotsEl = document.getElementById('cDots');
+    if (!track || !dotsEl) return;
+    var dots = dotsEl.children;
+    var slides = track.children;
+    var cur = 0, timer;
+
+    function go(n) {
+        slides[cur].classList.remove('on');
+        dots[cur].classList.remove('on');
+        cur = (n + slides.length) % slides.length;
+        slides[cur].classList.add('on');
+        dots[cur].classList.add('on');
+        track.style.transform = 'translateX(-' + (cur * 100) + '%)';
+    }
+
+    function auto() {
+        timer = setTimeout(function () {
+            go(cur + 1);
+            auto();  // transition ke baad khud ko schedule karta hai
+        }, 5200);
+    }
+
+    function stop() { clearTimeout(timer); }
+
+    var cPrev = document.getElementById('cPrev');
+    var cNext = document.getElementById('cNext');
+    if (cPrev) cPrev.onclick = function () { stop(); go(cur - 1); auto(); };
+    if (cNext) cNext.onclick = function () { stop(); go(cur + 1); auto(); };
+    Array.from(dots).forEach(function (d, i) {
+        d.onclick = function () { stop(); go(i); auto(); };
+    });
+
+    var hero = document.querySelector('.hero');
+    if (hero) {
+        hero.addEventListener('mouseenter', stop);
+        hero.addEventListener('mouseleave', auto);
+    }
+    auto();
+})();
+
+
+
+
+/* ══ RESEARCH SLIDER ══ */
+(function () {
+    var track = document.getElementById('resTrack');
+    var dotsEl = document.getElementById('resDots');
+    if (!track || !dotsEl) return;
+    var dots = dotsEl.children;
+    var cur = 0;
+
+    function go(n) {
+        dots[cur].classList.remove('on');
+        cur = (n + dots.length) % dots.length;
+        dots[cur].classList.add('on');
+        track.style.transform = 'translateX(-' + (cur * 100) + '%)';
+    }
+    Array.from(dots).forEach(function (d, i) { d.onclick = function () { go(i); }; });
+    setInterval(function () { go(cur + 1); }, 4200);
+})();
+
+/* ══ VIDEO SECTION ══ */
+var vModal = document.getElementById('vModal');
+var mvid = document.getElementById('mvid');
+var featuredEl = document.getElementById('videoFeatured');
+var featuredThumb = document.getElementById('featuredThumb');
+var featuredTitle = document.getElementById('featuredTitle');
+
+function openVideo(src, poster) {
+    if (!vModal || !mvid) return;
+    mvid.src = src;
+    mvid.poster = poster;
+    vModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    mvid.play().catch(function () { });
+}
+function closeVideo() {
+    if (!vModal || !mvid) return;
+    vModal.classList.remove('open');
+    mvid.pause();
+    mvid.src = '';
+    document.body.style.overflow = '';
+}
+
+var modalClose = document.getElementById('modalClose');
+var modalBg = document.getElementById('modalBg');
+if (modalClose) modalClose.onclick = closeVideo;
+if (modalBg) modalBg.onclick = closeVideo;
+
+/* Playlist — HTML khali hai, JS se fill hoga */
+var playlist = document.getElementById('videoPlaylist');
+if (playlist) {
+    DATA.videos.forEach(function (v, idx) {
+        var item = document.createElement('div');
+        item.className = 'video-playlist-item ripple-wrap' + (idx === 0 ? ' active' : '');
+        item.innerHTML =
+            '<div class="vp-thumb">' +
+            '<img src="' + v.thumb + '" alt="' + v.title + '" loading="lazy">' +
+            '<div class="vp-thumb-play"><i class="fa fa-play"></i></div>' +
+            '<div class="vp-num">' + (idx + 1) + '</div>' +
+            '</div>' +
+            '<div class="vp-info">' +
+            '<div class="vp-title">' + v.title + '</div>' +
+            '<div class="vp-meta">' + v.meta + '</div>' +
+            '</div>';
+
+        item.addEventListener('click', (function (v) {
+            return function () {
+                if (featuredThumb) featuredThumb.src = v.thumb;
+                if (featuredTitle) featuredTitle.textContent = v.title;
+                if (featuredEl) featuredEl.onclick = function () { openVideo(v.src, v.thumb); };
+                document.querySelectorAll('.video-playlist-item').forEach(function (el) { el.classList.remove('active'); });
+                item.classList.add('active');
+            };
+        })(v));
+
+        playlist.appendChild(item);
+    });
+    initRipple(playlist);
+}
+
+/* Pehla video featured pe set karo */
+if (featuredEl && DATA.videos[0]) {
+    (function (v) { featuredEl.onclick = function () { openVideo(v.src, v.thumb); }; })(DATA.videos[0]);
+}
+
+/* ══ GALLERY ══ */
+var gImages = DATA.gallery;
+var lbIdx = 0;
+
+function renderGallery(cat) {
+    // Filter
+    gImages = (cat === 'all')
+        ? DATA.gallery
+        : DATA.gallery.filter(function (g) { return g.cat === cat; });
+
+    // Count update
+    var countEl = document.getElementById('gCount');
+    if (countEl) countEl.innerHTML = 'Showing <strong>' + gImages.length + '</strong> photos';
+
+    // Grid mein images daalo
+    var container = document.getElementById('gGrid');
+    if (!container) return;
+    container.innerHTML = '';
+
+    gImages.forEach(function (img, i) {
+        var div = document.createElement('div');
+        div.className = 'g-grid-item';
+        div.innerHTML =
+            '<img src="' + img.src + '" alt="' + img.cap + '" loading="lazy">' +
+            '<div class="g-item-overlay">' +
+            '<div class="g-item-caption"><i class="fa fa-expand"></i> ' + img.cap + '</div>' +
+            '</div>';
+        div.onclick = function () { openLightbox(i); };
+        container.appendChild(div);
+    });
+}
+
+/* Tab buttons */
+document.querySelectorAll('.g-tab').forEach(function (tab) {
+    tab.onclick = function () {
+        document.querySelectorAll('.g-tab').forEach(function (t) { t.classList.remove('on'); });
+        this.classList.add('on');
+        renderGallery(this.dataset.tab);
+    };
+});
+
+renderGallery('all');
+
+/* ══ LIGHTBOX ══ */
+var lb = document.getElementById('lightbox');
+var lbImg = document.getElementById('lbImg');
+var lbCap = document.getElementById('lbCap');
+
+function openLightbox(i) {
+    if (!lb) return;
+    lbIdx = i;
+    lbImg.src = gImages[i].src;
+    lbCap.textContent = gImages[i].cap;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+    if (!lb) return;
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+}
+function navLb(d) {
+    lbIdx = (lbIdx + d + gImages.length) % gImages.length;
+    lbImg.src = gImages[lbIdx].src;
+    lbCap.textContent = gImages[lbIdx].cap;
+}
+
+var lbClose = document.getElementById('lbClose');
+var lbBg = document.getElementById('lbBg');
+var lbPrev = document.getElementById('lbPrev');
+var lbNext = document.getElementById('lbNext');
+if (lbClose) lbClose.onclick = closeLightbox;
+if (lbBg) lbBg.onclick = closeLightbox;
+if (lbPrev) lbPrev.onclick = function (e) { e.stopPropagation(); navLb(-1); };
+if (lbNext) lbNext.onclick = function (e) { e.stopPropagation(); navLb(+1); };
+
+document.addEventListener('keydown', function (e) {
+    if (lb && lb.classList.contains('open')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') navLb(-1);
+        if (e.key === 'ArrowRight') navLb(+1);
+    }
+    if (vModal && vModal.classList.contains('open') && e.key === 'Escape') closeVideo();
+});
+
+
+
+
+/* ══ NEWS ══ */
+var newsInner = document.getElementById('newsInner');
+if (newsInner) {
+    var nH = DATA.news.map(function (n) {
+        return '<div class="news-item"><a href="#">' + n + '</a></div>';
+    }).join('');
+    newsInner.innerHTML = nH + nH;
+}
+

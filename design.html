@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCCR – National Centre for Coastal Research</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- <link rel="stylesheet" href="style.css"> -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+    <!-- SEARCH OVERLAY -->
+    <div class="search-overlay" id="searchOverlay">
+        <button class="search-close-btn" onclick="closeSearch()"><i class="fa fa-times"></i></button>
+        <div class="search-overlay-inner">
+            <input type="text" id="searchInput" placeholder="Search NCCR…" autocomplete="off">
+            <p class="search-overlay-hint">Press <kbd>Esc</kbd> to close</p>
+        </div>
+    </div>
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+        <div class="container">
+            <span class="tb-date" id="dt">18/03/2026 | 10:51:47</span>
+            <div class="tb-right">
+                <div class="fctr">
+                    <span onclick="setFont(14)">A-</span>
+                    <span onclick="setFont(16)">A</span>
+                    <span onclick="setFont(18)">A+</span>
+                </div>
+                <div class="tsoc">
+                    <a href="https://www.facebook.com/NCCR.MoES/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/nccr.moes/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://x.com/CentreCoastal" target="_blank"><i class="fab fa-x-twitter"></i></a>
+                    <a href="https://www.linkedin.com/company/nccr-moes/" target="_blank"><i
+                            class="fab fa-linkedin-in"></i></a>
+                    <a href="http://www.youtube.com/@nccrmoesgovt.ofindia6393" target="_blank"><i
+                            class="fab fa-youtube"></i></a>
+                </div>
+                <div class="tlang"><a href="#" class="on">EN</a><a href="#">हि</a></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="hdr" id="hdr" data-landmark-index="0">
+        <div class="logo-row">
+            <div class="logo-row-wrapper">
+                <div class="container">
+                    <div class="brand">
+                        <img src="https://www.nccr.gov.in/sites/default/files/logo.png" alt="NCCR"
+                            onerror="this.style.display='none'">
+                    </div>
+                    <div class="hdr-search">
+                        <input type="text" placeholder="Search NCCR…" id="hdrSearch"
+                            onkeydown="if(event.key==='Enter')doSearch(this.value)">
+                        <button onclick="doSearch(document.getElementById('hdrSearch').value)"><i
+                                class="fa fa-magnifying-glass"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="nav-row" data-landmark-index="1">
+            <div class="container">
+                <ul class="nav-list" id="navList">
+                    <li class="nav-item act"><a href="#">Home</a></li>
+
+                    <li class="nav-item"><a href="about.html">About Us <span class="arr">▾</span></a>
+                        <div class="drop">
+                            <a href="#"><span class="drop-icon"><i class="fa fa-building"></i></span> About NCCR</a>
+                            <a href="#"><span class="drop-icon"><i class="fa fa-sitemap"></i></span> Organization
+                                Setup</a>
+                            <a href="#"><span class="drop-icon"><i class="fa fa-bullseye"></i></span> Mandate</a>
+                            <a href="#"><span class="drop-icon"><i class="fa fa-eye"></i></span> Vision &amp;
+                                Mission</a>
+                            <a href="#"><span class="drop-icon"><i class="fa fa-file-lines"></i></span> Citizen
+                                Charter</a>
+                            <a href="#"><span class="drop-icon"><i class="fa fa-id-card"></i></span> Official
+                                Directory</a>
+                            <a href="#"><span class="drop-icon"><i class="fa fa-flask"></i></span> Facilities</a>
+                        </div>
+                    </li>
+
+                    <li class="nav-item"><a href="#">Activities <span class="arr">▾</span></a>
+                        <div class="mega-drop">
+                            <a href="#" class="mega-card">
+                                <div class="mega-card-icon">🌊</div>
+                                <div>
+                                    <h4>Coastal Processes &amp; Hazards</h4>
+                                    <p>Shoreline changes, erosion and flood hazard mapping</p>
+                                </div>
+                            </a>
+                            <a href="#" class="mega-card">
+                                <div class="mega-card-icon">💧</div>
+                                <div>
+                                    <h4>Coastal Water Quality</h4>
+                                    <p>Buoy network, pollution and water quality indices</p>
+                                </div>
+                            </a>
+                            <a href="#" class="mega-card">
+                                <div class="mega-card-icon">🐚</div>
+                                <div>
+                                    <h4>Coastal Habitats &amp; Ecosystems</h4>
+                                    <p>Mangroves, coral reefs, seagrass biodiversity</p>
+                                </div>
+                            </a>
+                            <a href="#" class="mega-card">
+                                <div class="mega-card-icon">🎓</div>
+                                <div>
+                                    <h4>Capacity Building &amp; Training</h4>
+                                    <p>Internships, workshops and scientific development</p>
+                                </div>
+                            </a>
+                        </div>
+                    </li>
+
+                    <li class="nav-item"><a href="#">Publications <span class="arr">▾</span></a>
+                        <div class="drop">
+                            <a href="#"><span class="drop-icon"><i class="fa fa-file-alt"></i></span> Technical
+                                Reports</a>
+                            <a href="#"><span class="drop-icon"><i class="fa fa-book"></i></span> Books &amp;
+                                Brochures</a>
+                            <a href="#"><span class="drop-icon"><i class="fa fa-book-open"></i></span> Manuals</a>
+                            <a href="#"><span class="drop-icon"><i class="fa fa-microscope"></i></span> Research
+                                Publications</a>
+                        </div>
+                    </li>
+
+                    <li class="nav-item"><a href="#">Tender <span class="arr">▾</span></a>
+                        <div class="drop">
+                            <a href="#"><span class="drop-icon"><i class="fa fa-file-contract"></i></span> Current
+                                Tender</a>
+                            <a href="#"><span class="drop-icon"><i class="fa fa-check-circle"></i></span> Tender
+                                Results</a>
+                            <a href="#"><span class="drop-icon"><i class="fa fa-archive"></i></span> Archive Tender</a>
+                        </div>
+                    </li>
+
+                    <li class="nav-item"><a href="#">Recruitment <span class="arr">▾</span></a>
+                        <div class="drop">
+                            <a href="#"><span class="drop-icon"><i class="fa fa-user-plus"></i></span> Latest
+                                Recruitment</a>
+                            <a href="#"><span class="drop-icon"><i class="fa fa-history"></i></span> Archive
+                                Recruitment</a>
+                            <a href="#"><span class="drop-icon"><i class="fa fa-graduation-cap"></i></span> Internship /
+                                Dissertation</a>
+                            <a href="#"><span class="drop-icon"><i class="fa fa-briefcase"></i></span> Opportunities</a>
+                        </div>
+                    </li>
+
+                    <li class="nav-item"><a href="#">RTI <span class="arr">▾</span></a>
+                        <div class="drop">
+                            <a href="#"><span class="drop-icon"><i class="fa fa-scale-balanced"></i></span> Right To
+                                Information</a>
+                            <a href="#"><span class="drop-icon"><i class="fa fa-question-circle"></i></span> Question
+                                Bank</a>
+                            <a href="#"><span class="drop-icon"><i class="fa fa-lightbulb"></i></span> IPR Details</a>
+                            <a href="#"><span class="drop-icon"><i class="fa fa-circle-info"></i></span> General
+                                Circulars</a>
+                        </div>
+                    </li>
+
+                    <li class="nav-item"><a href="#gallery-section">Gallery <span class="arr">▾</span></a>
+                        <div class="drop">
+                            <a href="#gallery-section"><span class="drop-icon"><i class="fa fa-images"></i></span> Photo
+                                Gallery</a>
+                            <a href="#"><span class="drop-icon"><i class="fa fa-video"></i></span> Video Gallery</a>
+                            <a href="#"><span class="drop-icon"><i class="fa fa-newspaper"></i></span> Press Gallery</a>
+                        </div>
+                    </li>
+
+                    <li class="nav-item"><a href="#">Events <span class="arr">▾</span></a>
+                        <div class="drop">
+                            <a href="#"><span class="drop-icon"><i class="fa fa-chalkboard-teacher"></i></span>
+                                Seminars</a>
+                            <a href="#"><span class="drop-icon"><i class="fa fa-users"></i></span> Workshops</a>
+                            <a href="#"><span class="drop-icon"><i class="fa fa-calendar-alt"></i></span>
+                                Conferences</a>
+                        </div>
+                    </li>
+
+                    <li class="nav-item"><a href="#">Contact</a></li>
+                </ul>
+                <button class="ham" id="ham"><span></span><span></span><span></span></button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="c-track" id="cTrack" style="transform: translateX(-400%);">
+            <div class="c-slide">
+                <img src="https://www.nccr.gov.in/sites/default/files/banner.jpeg" alt="Protecting India's Coastline"
+                    loading="eager">
+                <div class="c-overlay"></div>
+                <div class="c-cap">
+                    <div class="c-tag"><i class="fa fa-anchor"></i> NCCR Research</div>
+                    <h2>Protecting India's Coastline</h2>
+                    <p>Advanced research for sustainable coastal management</p>
+                </div>
+            </div>
+            <div class="c-slide">
+                <img src="https://www.nccr.gov.in/sites/default/files/Picture2_1.png" alt="Coastal Science"
+                    loading="lazy">
+                <div class="c-overlay"></div>
+                <div class="c-cap">
+                    <div class="c-tag"><i class="fa fa-anchor"></i> NCCR Research</div>
+                    <h2>Coastal Science &amp; Innovation</h2>
+                    <p>Cutting-edge monitoring and modelling of coastal processes</p>
+                </div>
+            </div>
+            <div class="c-slide">
+                <img src="https://www.nccr.gov.in/sites/default/files/vande.jpg" alt="Serving the Nation"
+                    loading="lazy">
+                <div class="c-overlay"></div>
+                <div class="c-cap">
+                    <div class="c-tag"><i class="fa fa-anchor"></i> NCCR Research</div>
+                    <h2>Serving the Nation</h2>
+                    <p>Under the Ministry of Earth Sciences, Govt. of India</p>
+                </div>
+            </div>
+            <div class="c-slide">
+                <img src="https://www.nccr.gov.in/sites/default/files/Inaugration.JPG" alt="Marine Ecosystem"
+                    loading="lazy">
+                <div class="c-overlay"></div>
+                <div class="c-cap">
+                    <div class="c-tag"><i class="fa fa-anchor"></i> NCCR Research</div>
+                    <h2>Marine Ecosystem Research</h2>
+                    <p>Preserving habitats for future generations</p>
+                </div>
+            </div>
+            <div class="c-slide on">
+                <img src="https://www.nccr.gov.in/sites/default/files/Yoga-Award-Banner.jpg" alt="Award for Excellence"
+                    loading="lazy">
+                <div class="c-overlay"></div>
+                <div class="c-cap">
+                    <div class="c-tag"><i class="fa fa-anchor"></i> NCCR Research</div>
+                    <h2>Award for Excellence</h2>
+                    <p>Recognizing outstanding contributions to coastal science</p>
+                </div>
+            </div>
+        </div>
+        <button class="c-btn prev" id="cPrev">‹</button>
+        <button class="c-btn next" id="cNext">›</button>
+        <div class="c-dots" id="cDots">
+            <button class="c-dot"></button><button class="c-dot"></button><button class="c-dot"></button><button
+                class="c-dot"></button><button class="c-dot on"></button>
+        </div>
+        <div class="wave-wrap">
+            <svg viewBox="0 0 2880 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <path
+                    d="M0,45 C240,72 480,18 720,48 C960,78 1200,14 1440,44 C1680,74 1920,20 2160,50 C2400,80 2640,24 2880,45 L2880,90 L0,90 Z"
+                    fill="rgba(0,100,170,0.38)"></path>
+            </svg>
+            <svg viewBox="0 0 2880 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <path
+                    d="M0,55 C360,18 720,78 1080,48 C1440,18 1800,72 2160,42 C2520,12 2760,62 2880,50 L2880,90 L0,90 Z"
+                    fill="rgba(0,150,210,0.42)"></path>
+            </svg>
+            <svg viewBox="0 0 2880 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <path d="M0,62 C480,40 960,80 1440,58 C1920,36 2400,74 2880,60 L2880,90 L0,90 Z" fill="#eef7fc"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- STATS + TICKER -->
+    <div class="stats">
+        <div class="ticker">
+            <div class="ticker-lbl">📢 Latest</div>
+            <div class="ticker-track">
+                <div class="ticker-inner" id="tickerInner">
+                    <a href="#">🔔 EoI for Autonomous Beach Monitoring System (ABMS) at Five Coastal Locations</a>
+                    <a href="#">🔔 EoI for HPC Data Centre – Extended till 06.03.2026</a>
+                    <a href="#">🔔 Selected/Waitlisted Candidates – Internship/Dissertation Programme 2025</a>
+                    <a href="#">🔔 Internship/Dissertation Programme at NCCR – Applications Open</a>
+                    <a href="#">🔔 Opportunities for Students/Researchers at NCCR</a>
+                    <a href="#">🔔 Swachh Sagar Surakshit Sagar Campaign Dashboard – Now Live</a>
+                    <a href="#">🔔 Coastal Water Quality Buoy Data Network Portal</a>
+                    <a href="#">🔔 EoI for Autonomous Beach Monitoring System (ABMS) at Five Coastal Locations</a>
+                    <a href="#">🔔 EoI for HPC Data Centre – Extended till 06.03.2026</a>
+                    <a href="#">🔔 Selected/Waitlisted Candidates – Internship/Dissertation Programme 2025</a>
+                    <a href="#">🔔 Internship/Dissertation Programme at NCCR – Applications Open</a>
+                    <a href="#">🔔 Opportunities for Students/Researchers at NCCR</a>
+                    <a href="#">🔔 Swachh Sagar Surakshit Sagar Campaign Dashboard – Now Live</a>
+                    <a href="#">🔔 Coastal Water Quality Buoy Data Network Portal</a>
+                </div>
+            </div>
+            <div class="ticker-ctrl"><button id="tickerPause"><i class="fa fa-pause"></i></button></div>
+        </div>
+        <div class="container" style="padding-top:2.8rem">
+            <div class="stats-grid">
+                <div class="stat-item reveal vis"><span class="stat-icon">🌊</span>
+                    <div class="stat-num">7,516<em>+</em></div>
+                    <div class="stat-lbl">Km Coastline Monitored</div>
+                </div>
+                <div class="stat-item reveal vis"><span class="stat-icon">📡</span>
+                    <div class="stat-num">120<em>+</em></div>
+                    <div class="stat-lbl">Monitoring Stations</div>
+                </div>
+                <div class="stat-item reveal vis"><span class="stat-icon">📄</span>
+                    <div class="stat-num">500<em>+</em></div>
+                    <div class="stat-lbl">Research Publications</div>
+                </div>
+                <div class="stat-item reveal vis"><span class="stat-icon">🎓</span>
+                    <div class="stat-num">25<em>+</em></div>
+                    <div class="stat-lbl">Years of Excellence</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="reveal vis">
+                    <div class="section-tag"><i class="fa fa-anchor"></i> Our Story</div>
+                    <h2>Research for <span>Sustainable</span> Coastal Futures</h2>
+                    <p>In 1997, the Government of India implemented the Environment Management Capacity Building (EMCB)
+                        programme funded by the International Development Association through the World Bank. The
+                        Department of Ocean Development established the Integrated Coastal and Marine Area Management
+                        (ICMAM) Project Directorate at Chennai in January 1998.</p>
+                    <p>Later renamed as the <strong>National Centre for Coastal Research (NCCR)</strong> under the
+                        Ministry of Earth Sciences, NCCR undertakes pioneering research on coastal processes, hazards,
+                        water quality monitoring, marine litter, ecosystem services, and capacity building for India's
+                        vast 7,516 km coastline.</p>
+                    <a href="#" class="btn-primary"><i class="fa fa-info-circle"></i> Learn More About NCCR</a>
+                </div>
+                <div class="about-img reveal vis">
+                    <img src="https://www.nccr.gov.in/sites/default/files/banner.jpeg" alt="NCCR Coastal Research">
+                    <div class="about-badge"><strong>1998</strong><span>Established</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CARDS -->
+    <main class="main-section" data-landmark-index="2">
+        <div class="container">
+            <div class="cards-stack">
+                <!-- Research Highlights -->
+                <div style="flex:1">
+                    <div class="research-card ripple-wrap reveal vis">
+                        <div class="card-head">
+                            <span class="section-title">Research Highlights</span>
+                            <a href="#" class="view-all">View All →</a>
+                        </div>
+                        <div class="res-wrap">
+                            <div class="res-track" id="resTrack" style="transform: translateX(0%);">
+                                <div class="res-item"><img
+                                        src="https://www.nccr.gov.in/sites/default/files/styles/large/public/ccbio.jpg"
+                                        alt="" loading="lazy">
+                                    <div class="res-body"><span class="res-cat"><i class="fa fa-flask"></i>
+                                            Biogeochemistry</span>
+                                        <p>Coupled Physical-Biogeochemical Simulations of Upwelling</p><a href="#">View
+                                            Details →</a>
+                                    </div>
+                                </div>
+                                <div class="res-item"><img
+                                        src="https://www.nccr.gov.in/sites/default/files/styles/large/public/nm.jpg"
+                                        alt="" loading="lazy">
+                                    <div class="res-body"><span class="res-cat"><i class="fa fa-water"></i> Wave
+                                            Climate</span>
+                                        <p>Numerical Analysis of Wave Climate – Mahabalipuram Coast</p><a href="#">View
+                                            Details →</a>
+                                    </div>
+                                </div>
+                                <div class="res-item"><img
+                                        src="https://www.nccr.gov.in/sites/default/files/styles/large/public/Picture4rr.png"
+                                        alt="" loading="lazy">
+                                    <div class="res-body"><span class="res-cat"><i class="fa fa-vial"></i> Water
+                                            Quality</span>
+                                        <p>Seasonal Variations – Physicochemical Parameters, Puducherry</p><a
+                                            href="#">View Details →</a>
+                                    </div>
+                                </div>
+                                <div class="res-item"><img
+                                        src="https://www.nccr.gov.in/sites/default/files/styles/large/public/Picture3rr.png"
+                                        alt="" loading="lazy">
+                                    <div class="res-body"><span class="res-cat"><i class="fa fa-fish"></i> Marine
+                                            Biology</span>
+                                        <p>Effect of Selenium on Penaeus monodon &amp; Perna viridis</p><a href="#">View
+                                            Details →</a>
+                                    </div>
+                                </div>
+                                <div class="res-item"><img
+                                        src="https://www.nccr.gov.in/sites/default/files/styles/large/public/Picture2rr.png"
+                                        alt="" loading="lazy">
+                                    <div class="res-body"><span class="res-cat"><i class="fa fa-satellite"></i> Remote
+                                            Sensing</span>
+                                        <p>Tsunami Inundation Evaluation using SAR Data &amp; Numerical Modeling</p><a
+                                            href="#">View Details →</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="res-dots" id="resDots">
+                            <button class="res-dot on"></button><button class="res-dot"></button><button
+                                class="res-dot"></button><button class="res-dot"></button><button
+                                class="res-dot"></button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Technical Reports -->
+                <div style="flex:1">
+                    <div class="reports-card ripple-wrap reveal vis" style="
+    height: 100%;
+">
+                        <div class="card-head"><span class="section-title">Technical Reports</span><a href="#"
+                                class="view-all">View All →</a></div>
+                        <div class="reports-banner">
+                            <img src="https://www.nccr.gov.in/sites/default/files/pulication_img_0.jpg" alt=""
+                                loading="lazy">
+                            <div class="reports-banner-overlay"></div>
+                            <div class="reports-banner-text"><i class="fa fa-book-open"></i> NCCR Publications</div>
+                        </div>
+                        <ul class="pub-list">
+                            <li class="pub-item"><span class="pub-num">01</span><span class="pub-text">Seaweed Farming
+                                    Practices for India's Blue Economy</span></li>
+                            <li class="pub-item"><span class="pub-num">02</span><span class="pub-text">A Blueprint for
+                                    National Marine Litter Policy</span></li>
+                            <li class="pub-item"><span class="pub-num">03</span><span class="pub-text">Shoreline Change
+                                    Atlas (1990–2022) for Lakshadweep</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Media Coverage (full row below) -->
+            <div style="margin-top:1.5rem">
+                <div class="media-card ripple-wrap reveal vis">
+                    <div class="card-head">
+                        <span class="section-title">Media Coverage</span>
+                        <a href="#" class="view-all">View All →</a>
+                    </div>
+                    <ul class="media-list">
+                        <li class="media-item">
+                            <div class="media-icon-wrap"><i class="fa fa-newspaper"></i></div>
+                            <div>
+                                <div class="media-date">07 Jan 2026 · Times of India</div>
+                                <div class="media-title">NCCR Releases Annual Coastal Erosion &amp; Health Report</div>
+                            </div>
+                        </li>
+                        <li class="media-item">
+                            <div class="media-icon-wrap"><i class="fa fa-newspaper"></i></div>
+                            <div>
+                                <div class="media-date">18 May 2025 · Times of India</div>
+                                <div class="media-title">Experts Visit Vypeen Beaches to Assess Shoreline Changes</div>
+                            </div>
+                        </li>
+                        <li class="media-item">
+                            <div class="media-icon-wrap"><i class="fa fa-tv"></i></div>
+                            <div>
+                                <div class="media-date">12 Mar 2025 · DD National</div>
+                                <div class="media-title">NCCR Coastal Water Quality Buoy Network – Live Portal</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- VIDEO SECTION — FULL WIDTH -->
+    <section class="video-section">
+        <div class="container">
+            <div class="video-inner">
+                <!-- LEFT: heading + featured video -->
+                <div class="video-left">
+                    <div class="vs-label"><i class="fa fa-video"></i> Video Gallery</div>
+                    <h2 class="vs-title">Watch Our <span>Latest</span> Videos</h2>
+                    <p class="vs-desc">Webinars, field reports, and coastal science in action — straight from NCCR
+                        researchers.</p>
+                    <div class="video-featured ripple-wrap" id="videoFeatured">
+                        <img id="featuredThumb"
+                            src="https://www.nccr.gov.in/sites/default/files/videos/thumbnails/1594/thumbnail-1594_0001.jpg"
+                            alt="Featured Video">
+                        <div class="video-featured-overlay"></div>
+                        <div class="video-featured-play">
+                            <div class="play-ring"><i class="fa fa-play"></i></div>
+                        </div>
+                        <div class="video-featured-info">
+                            <div class="video-featured-badge"><i class="fa fa-circle" style="font-size:.5rem"></i> LIVE
+                            </div>
+                            <div class="video-featured-title" id="featuredTitle">MoES Webinar – Dr. Pravakar Mishra
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- RIGHT: playlist -->
+                <div class="video-right">
+                    <div class="video-playlist-header">
+                        <h3>Up Next</h3>
+                        <a href="#">View All <i class="fa fa-arrow-right" style="font-size:.7rem"></i></a>
+                    </div>
+                    <div class="video-playlist" id="videoPlaylist">
+                        <div class="video-playlist-item ripple-wrap active">
+                            <div class="vp-thumb"><img
+                                    src="https://www.nccr.gov.in/sites/default/files/videos/thumbnails/1594/thumbnail-1594_0001.jpg"
+                                    alt="MoES Webinar – Dr. Pravakar Mishra" loading="lazy">
+                                <div class="vp-thumb-play"><i class="fa fa-play"></i></div>
+                                <div class="vp-num">1</div>
+                            </div>
+                            <div class="vp-info">
+                                <div class="vp-title">MoES Webinar – Dr. Pravakar Mishra</div>
+                                <div class="vp-meta">MoES · Webinar</div>
+                            </div>
+                        </div>
+                        <div class="video-playlist-item ripple-wrap">
+                            <div class="vp-thumb"><img
+                                    src="https://www.nccr.gov.in/sites/default/files/videos/thumbnails/1596/thumbnail-1596_0001.jpg"
+                                    alt="MoES Webinar – Dr. M.V. Ramana Murthy" loading="lazy">
+                                <div class="vp-thumb-play"><i class="fa fa-play"></i></div>
+                                <div class="vp-num">2</div>
+                            </div>
+                            <div class="vp-info">
+                                <div class="vp-title">MoES Webinar – Dr. M.V. Ramana Murthy</div>
+                                <div class="vp-meta">MoES · Webinar</div>
+                            </div>
+                        </div>
+                        <div class="video-playlist-item ripple-wrap">
+                            <div class="vp-thumb"><img
+                                    src="https://www.nccr.gov.in/sites/default/files/videos/thumbnails/1580/thumbnail-1580_0004.jpg"
+                                    alt="IFLOWS Mumbai – Flood Warning System" loading="lazy">
+                                <div class="vp-thumb-play"><i class="fa fa-play"></i></div>
+                                <div class="vp-num">3</div>
+                            </div>
+                            <div class="vp-info">
+                                <div class="vp-title">IFLOWS Mumbai – Flood Warning System</div>
+                                <div class="vp-meta">NCCR · Research</div>
+                            </div>
+                        </div>
+                        <div class="video-playlist-item ripple-wrap">
+                            <div class="vp-thumb"><img
+                                    src="https://www.nccr.gov.in/sites/default/files/videos/thumbnails/1594/thumbnail-1594_0001.jpg"
+                                    alt="Coastal Monitoring Overview" loading="lazy">
+                                <div class="vp-thumb-play"><i class="fa fa-play"></i></div>
+                                <div class="vp-num">4</div>
+                            </div>
+                            <div class="vp-info">
+                                <div class="vp-title">Coastal Monitoring Overview</div>
+                                <div class="vp-meta">NCCR · Overview</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery-section" id="gallery-section">
+        <div class="container">
+
+            <div class="section-head reveal vis">
+                <div class="section-label"><i class="fa fa-images"></i> Visual Archive</div>
+                <h2>Our <span>Photo Gallery</span></h2>
+                <p>Explore NCCR's coastal research, field expeditions, and events through images</p>
+            </div>
+
+            <!-- FILTER BUTTONS -->
+            <div class="g-tabs reveal vis">
+                <button class="g-tab on" data-tab="all">All Photos</button>
+                <button class="g-tab" data-tab="research">Field Research</button>
+                <button class="g-tab" data-tab="events">Events & Awards</button>
+                <button class="g-tab" data-tab="coastal">Coastal Ecosystems</button>
+            </div>
+
+            <div id="gGallery"></div>
+
+            <div style="text-align:center;margin-top:2.5rem" class="reveal">
+                <a href="#" class="btn-primary">
+                    <i class="fa fa-images"></i> View All Photos
+                </a>
+            </div>
+
+        </div>
+    </section>
+    <!-- NEWS / TENDERS -->
+    <section class="info-band">
+        <div class="container">
+            <div class="info-grid">
+                <div class="news-box reveal">
+                    <div class="news-head">
+                        <h3><i class="fa fa-bullhorn"></i> News &amp; Announcements</h3>
+                    </div>
+                    <div class="news-scroll">
+                        <div class="news-inner" id="newsInner">
+                            <div class="news-item"><a href="#">Expression of Interest (EoI) for Autonomous Beach
+                                    Monitoring System (ABMS)</a></div>
+                            <div class="news-item"><a href="#">EoI for HPC Data Centre – Date Extended till
+                                    06.03.2026</a></div>
+                            <div class="news-item"><a href="#">Selected/Waitlisted Candidates – Internship/Dissertation
+                                    2025</a></div>
+                            <div class="news-item"><a href="#">Opportunities for Students/Researchers at NCCR</a></div>
+                            <div class="news-item"><a href="#">INTERNSHIP/DISSERTATION Programme – Apply Now</a></div>
+                            <div class="news-item"><a href="#">Coastal Water Quality Buoy Network – Data Portal Live</a>
+                            </div>
+                            <div class="news-item"><a href="#">Swachh Sagar Surakshit Sagar Campaign – Join Us</a></div>
+                            <div class="news-item"><a href="#">Expression of Interest (EoI) for Autonomous Beach
+                                    Monitoring System (ABMS)</a></div>
+                            <div class="news-item"><a href="#">EoI for HPC Data Centre – Date Extended till
+                                    06.03.2026</a></div>
+                            <div class="news-item"><a href="#">Selected/Waitlisted Candidates – Internship/Dissertation
+                                    2025</a></div>
+                            <div class="news-item"><a href="#">Opportunities for Students/Researchers at NCCR</a></div>
+                            <div class="news-item"><a href="#">INTERNSHIP/DISSERTATION Programme – Apply Now</a></div>
+                            <div class="news-item"><a href="#">Coastal Water Quality Buoy Network – Data Portal Live</a>
+                            </div>
+                            <div class="news-item"><a href="#">Swachh Sagar Surakshit Sagar Campaign – Join Us</a></div>
+                        </div>
+                    </div>
+                    <div class="news-foot"><a href="#" class="view-all">View All News →</a></div>
+                </div>
+                <div class="side-box reveal">
+                    <div class="side-head">
+                        <h3><i class="fa fa-file-contract"></i> Tenders</h3><a href="#">View All</a>
+                    </div>
+                    <ul class="side-list" id="tenderList">
+                        <li>GEM/2026/B/7334258</li>
+                        <li>GEM/2026/B/7317852</li>
+                        <li>GEM/2026/B/7248828</li>
+                    </ul>
+                </div>
+                <div class="side-box reveal">
+                    <div class="side-head alt">
+                        <h3><i class="fa fa-user-plus"></i> Recruitment</h3><a href="#">View All</a>
+                    </div>
+                    <div class="empty-state"><i class="fa fa-clock"></i>No Active Recruitments</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTNERS -->
+    <section class="partners">
+        <div class="container">
+            <p class="partners-label">Our Partner Organizations</p>
+            <div class="partners-track-wrap">
+                <div class="partners-track" id="partnersTrack"><a href="http://www.moes.gov.in/" target="_blank"><img
+                            src="https://www.nccr.gov.in/sites/default/files/moes_logo.png" alt="MoES"
+                            class="p-logo"></a><a href="http://www.imd.gov.in/" target="_blank"><img
+                            src="https://www.nccr.gov.in/sites/default/files/imd_logo.jpg" alt="IMD"
+                            class="p-logo"></a><a href="https://www.niot.res.in/" target="_blank"><img
+                            src="https://www.nccr.gov.in/sites/default/files/NIOT.jpg" alt="NIOT" class="p-logo"></a><a
+                        href="http://www.incois.gov.in/" target="_blank"><img
+                            src="https://www.nccr.gov.in/sites/default/files/INCOIS.jpg" alt="INCOIS"
+                            class="p-logo"></a><a href="http://www.tropmet.res.in/" target="_blank"><img
+                            src="https://www.nccr.gov.in/sites/default/files/IITM.jpg" alt="IITM" class="p-logo"></a><a
+                        href="https://www.ncmrwf.gov.in/" target="_blank"><img
+                            src="https://www.nccr.gov.in/sites/default/files/NCMRWF%20%281%29.jpg" alt="NCMRWF"
+                            class="p-logo"></a><a href="http://www.cmlre.gov.in" target="_blank"><img
+                            src="https://www.nccr.gov.in/sites/default/files/CMLRE.jpg" alt="CMLRE"
+                            class="p-logo"></a><a href="http://www.ncaor.gov.in/" target="_blank"><img
+                            src="https://www.nccr.gov.in/sites/default/files/ncrop.jpg" alt="NCAOR"
+                            class="p-logo"></a><a href="http://www.moes.gov.in/" target="_blank"><img
+                            src="https://www.nccr.gov.in/sites/default/files/moes_logo.png" alt="MoES"
+                            class="p-logo"></a><a href="http://www.imd.gov.in/" target="_blank"><img
+                            src="https://www.nccr.gov.in/sites/default/files/imd_logo.jpg" alt="IMD"
+                            class="p-logo"></a><a href="https://www.niot.res.in/" target="_blank"><img
+                            src="https://www.nccr.gov.in/sites/default/files/NIOT.jpg" alt="NIOT" class="p-logo"></a><a
+                        href="http://www.incois.gov.in/" target="_blank"><img
+                            src="https://www.nccr.gov.in/sites/default/files/INCOIS.jpg" alt="INCOIS"
+                            class="p-logo"></a><a href="http://www.tropmet.res.in/" target="_blank"><img
+                            src="https://www.nccr.gov.in/sites/default/files/IITM.jpg" alt="IITM" class="p-logo"></a><a
+                        href="https://www.ncmrwf.gov.in/" target="_blank"><img
+                            src="https://www.nccr.gov.in/sites/default/files/NCMRWF%20%281%29.jpg" alt="NCMRWF"
+                            class="p-logo"></a><a href="http://www.cmlre.gov.in" target="_blank"><img
+                            src="https://www.nccr.gov.in/sites/default/files/CMLRE.jpg" alt="CMLRE"
+                            class="p-logo"></a><a href="http://www.ncaor.gov.in/" target="_blank"><img
+                            src="https://www.nccr.gov.in/sites/default/files/ncrop.jpg" alt="NCAOR" class="p-logo"></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER WAVES -->
+    <div class="footer-waves">
+        <svg viewBox="0 0 2880 130" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"
+            style="animation-duration:12s">
+            <path
+                d="M0,75 C240,105 480,35 720,65 C960,95 1200,30 1440,60 C1680,90 1920,35 2160,65 C2400,95 2640,38 2880,68 L2880,130 L0,130 Z"
+                fill="rgba(0,119,182,0.32)"></path>
+        </svg>
+        <svg viewBox="0 0 2880 130" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"
+            style="animation-duration:16s">
+            <path
+                d="M0,88 C360,50 720,108 1080,72 C1440,38 1800,100 2160,65 C2520,30 2760,92 2880,80 L2880,130 L0,130 Z"
+                fill="rgba(0,180,216,0.38)"></path>
+        </svg>
+        <svg viewBox="0 0 2880 130" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"
+            style="animation-duration:9s">
+            <path d="M0,100 C480,68 960,114 1440,88 C1920,62 2400,112 2880,95 L2880,130 L0,130 Z"
+                fill="rgba(72,202,228,0.5)"></path>
+        </svg>
+        <svg viewBox="0 0 2880 130" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"
+            style="animation-duration:6s;animation-direction:reverse">
+            <path d="M0,112 C720,90 1440,124 2160,104 C2520,94 2760,118 2880,112 L2880,130 L0,130 Z" fill="#010f1f">
+            </path>
+        </svg>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer" data-landmark-index="3">
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="f-col">
+                        <h3>NCCR</h3>
+                        <p>National Centre for Coastal Research (formerly ICMAM Project Directorate) is dedicated to
+                            research and sustainable management of India's coastal and marine environments.</p>
+                        <div class="f-social">
+                            <a href="https://www.facebook.com/NCCR.MoES/" target="_blank"><i
+                                    class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/nccr.moes/" target="_blank"><i
+                                    class="fab fa-instagram"></i></a>
+                            <a href="https://x.com/CentreCoastal" target="_blank"><i class="fab fa-x-twitter"></i></a>
+                            <a href="https://www.linkedin.com/company/nccr-moes/" target="_blank"><i
+                                    class="fab fa-linkedin-in"></i></a>
+                            <a href="http://www.youtube.com/@nccrmoesgovt.ofindia6393" target="_blank"><i
+                                    class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="f-col">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="#">Home</a></li>
+                            <li><a href="#">About NCCR</a></li>
+                            <li><a href="#">Activities</a></li>
+                            <li><a href="#">Publications</a></li>
+                            <li><a href="#">Tenders</a></li>
+                            <li><a href="#">Recruitment</a></li>
+                            <li><a href="#">RTI</a></li>
+                            <li><a href="#gallery-section">Gallery</a></li>
+                        </ul>
+                    </div>
+                    <div class="f-col">
+                        <h3>Contact Us</h3>
+                        <div class="f-address"><strong>National Centre for Coastal Research</strong><br>NIOT Campus,
+                            Velacherry-Tambaram Main Road,<br>Pallikaranai, Chennai – 600100<br><br><i
+                                class="fa fa-phone" style="color:var(--bright)"></i> +91 44 66783599 / 66783585<br><i
+                                class="fa fa-envelope" style="color:var(--bright)"></i> director.nccr@nic.in</div>
+                    </div>
+                    <div class="f-col">
+                        <h3>Info</h3>
+                        <ul>
+                            <li><a href="#">Site Map</a></li>
+                            <li><a href="#">Terms &amp; Conditions</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Copyright Policy</a></li>
+                            <li><a href="#">Disclaimer</a></li>
+                            <li><a href="#">Help</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>Last Updated: <span id="lastUpdated">18 Mar 2026</span> | Copyright © 2019 – Developed &amp; Hosted
+                    by NCCR</p>
+                <div class="footer-links"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Sitemap</a><a
+                        href="#">Disclaimer</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- VIDEO MODAL -->
+    <div class="modal" id="vModal">
+        <div class="modal-bg" id="modalBg"></div>
+        <div class="modal-box">
+            <button class="modal-close" id="modalClose"><i class="fa fa-times"></i></button>
+            <video id="mvid" controls="" preload="none" src=""></video>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox">
+        <span id="closeLb">×</span>
+        <img id="lbImg">
+        <p id="lbCap"></p>
+    </div>
+
+
+    <!-- global js file  -->
+    <script src="js/main.js"></script>
+    <!-- index specific -->
+    <script src="js/index.js"></script>
+
+
+</body>
+
+</html>
